@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
 import type { Expense, Category } from '../types'
-import { fetchExpensesApi, addExpenseApi, deleteExpenseApi } from '../api/expenses'
+import { fetchExpensesApi, addExpenseApi, updateExpenseApi, deleteExpenseApi } from '../api/expenses'
 
 interface NewExpense {
   amount: number
@@ -32,6 +32,11 @@ export const addExpense = createAsyncThunk(
   (expense: NewExpense) => addExpenseApi(expense)
 )
 
+export const updateExpense = createAsyncThunk(
+  'expenses/update',
+  (expense: Expense) => updateExpenseApi(expense)
+)
+
 export const deleteExpense = createAsyncThunk(
   'expenses/delete',
   (id: number) => deleteExpenseApi(id).then(() => id)
@@ -60,6 +65,12 @@ const expensesSlice = createSlice({
       // Добавление
       .addCase(addExpense.fulfilled, (state, action) => {
         state.items.unshift(action.payload)
+      })
+
+      // Обновление
+      .addCase(updateExpense.fulfilled, (state, action) => {
+        const idx = state.items.findIndex(e => e.id === action.payload.id)
+        if (idx !== -1) state.items[idx] = action.payload
       })
 
       // Удаление

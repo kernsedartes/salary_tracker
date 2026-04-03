@@ -46,6 +46,23 @@
   flex-shrink: 0;
 }
 
+.editBtn {
+  background: transparent;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  color: $border-hover;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 14px;
+
+  &:hover {
+    background: #1a1a2a;
+    color: #7c6af7;
+  }
+}
+
 .delBtn {
   background: transparent;
   border: none;

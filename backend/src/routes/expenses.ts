@@ -29,6 +29,20 @@ router.post('/', async (req: Request, res: Response) => {
   res.status(201).json({ ...row, amount: parseFloat(row.amount) })
 })
 
+// PUT /api/expenses/:id — обновить расход по id
+router.put('/:id', async (req: Request, res: Response) => {
+  const { id } = req.params
+  const { amount, category, description, date } = req.body
+
+  const result = await pool.query(
+    `UPDATE expenses SET amount=$1, category=$2, description=$3, date=$4 WHERE id=$5 RETURNING *`,
+    [amount, category, description, date, id]
+  )
+
+  const row = result.rows[0]
+  res.json({ ...row, amount: parseFloat(row.amount) })
+})
+
 // DELETE /api/expenses/:id — удалить расход по id
 router.delete('/:id', async (req: Request, res: Response) => {
   const { id } = req.params

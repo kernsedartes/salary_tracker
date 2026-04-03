@@ -14,6 +14,7 @@ import Settings from './pages/Settings'
 
 function App() {
   const showForm = useSelector((state: RootState) => state.ui.showForm)
+  const editingExpense = useSelector((state: RootState) => state.ui.editingExpense)
   const theme = useSelector((state: RootState) => state.settings.theme)
   const dispatch = useDispatch()
 
@@ -39,7 +40,10 @@ function App() {
         </div>
 
         {showForm && (
-          <ExpenseForm onClose={() => dispatch(closeForm())} />
+          <ExpenseForm
+            onClose={() => dispatch(closeForm())}
+            expense={editingExpense ?? undefined}
+          />
         )}
 
         <BottomNav />

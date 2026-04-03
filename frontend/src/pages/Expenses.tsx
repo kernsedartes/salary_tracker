@@ -3,7 +3,7 @@ import { useState, useMemo } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import type { RootState, AppDispatch } from '../store/store'
 import { deleteExpense } from '../store/expensesSlice'
-import { openForm } from '../store/uiSlice'
+import { openForm, openEditForm } from '../store/uiSlice'
 import { CURRENCY_SYMBOLS } from '../store/settingsSlice'
 import { CATEGORIES } from '../constants'
 import type { Category } from '../types'
@@ -124,6 +124,7 @@ function Expenses() {
                         meta={`${formatDate(expense.date)} · ${cat?.label}`}
                         amount={expense.amount}
                         onDelete={() => dispatch(deleteExpense(expense.id))}
+                        onEdit={() => dispatch(openEditForm(expense))}
                       />
                     </div>
                   )

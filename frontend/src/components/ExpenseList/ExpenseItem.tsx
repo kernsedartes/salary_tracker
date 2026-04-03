@@ -10,9 +10,10 @@ interface Props {
   readonly meta: string
   readonly amount: number
   readonly onDelete: () => void
+  readonly onEdit?: () => void
 }
 
-function ExpenseItem({ icon, iconColor, name, meta, amount, onDelete }: Props) {
+function ExpenseItem({ icon, iconColor, name, meta, amount, onDelete, onEdit }: Props) {
   const currency = useSelector((state: RootState) => state.settings.currency)
   const symbol = CURRENCY_SYMBOLS[currency]
 
@@ -24,6 +25,7 @@ function ExpenseItem({ icon, iconColor, name, meta, amount, onDelete }: Props) {
         <p className={styles.meta}>{meta}</p>
       </div>
       <span className={styles.amount}>{symbol}{amount.toFixed(2)}</span>
+      {onEdit && <button className={styles.editBtn} onClick={onEdit}>✎</button>}
       <button className={styles.delBtn} onClick={onDelete}>✕</button>
     </div>
   )

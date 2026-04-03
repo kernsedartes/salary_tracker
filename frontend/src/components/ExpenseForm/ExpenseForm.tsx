@@ -1,29 +1,34 @@
 import styles from "./ExpenseForm.module.scss"
 import { useState } from "react"
-import { useDispatch } from "react-redux"
-import type { AppDispatch } from "../../store/store"
-import { addExpense } from "../../store/expensesSlice"
+import { useDispatch, useSelector } from "react-redux"
+import type { AppDispatch, RootState } from "../../store/store"
+import { addExpense, updateExpense } from "../../store/expensesSlice"
 import { closeForm } from "../../store/uiSlice"
-import type { Category } from '../../types'
+import { CURRENCY_SYMBOLS } from "../../store/settingsSlice"
+import type { Category, Expense } from '../../types'
 
 interface Props {
   readonly onClose: () => void
+  readonly expense?: Expense
 }
 
-function ExpenseForm({ onClose }: Props) {
+function ExpenseForm({ onClose, expense }: Props) {
   const dispatch = useDispatch<AppDispatch>()
-  const [amount, setAmount] = useState('')
-  const [description, setDescription] = useState('')
-  const [date, setDate] = useState('')
-  const [category, setCategory] = useState<Category>('food')
+  const currency = useSelector((state: RootState) => state.settings.currency)
+  const symbol = CURRENCY_SYMBOLS[currency]
+  const isEditing = expense !== undefined
+
+  const [amount, setAmount] = useState(isEditing ? String(expense.amount) : '')
+  const [description, setDescription] = useState(isEditing ? expense.description : '')
+  const [date, setDate] = useState(isEditing ? expense.date : '')
+  const [category, setCategory] = useState<Category>(isEditing ? expense.category : 'food')
 
   function handleSubmit() {
-    dispatch(addExpense({
-      amount: Number.parseFloat(amount),
-      description,
-      date,
-      category,
-    }))
+    if (isEditing) {
+      dispatch(updateExpense({ ...expense, amount: Number.parseFloat(amount), description, date, category }))
+    } else {
+      dispatch(addExpense({ amount: Number.parseFloat(amount), description, date, category }))
+    }
     dispatch(closeForm())
   }
 
@@ -32,14 +37,14 @@ function ExpenseForm({ onClose }: Props) {
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
 
         <div className={styles.header}>
-          <p className={styles.title}>Новый расход</p>
+          <p className={styles.title}>{isEditing ? 'Редактировать расход' : 'Новый расход'}</p>
           <button className={styles.closeBtn} onClick={onClose}>✕</button>
         </div>
 
         <div className={styles.form}>
           <div className={styles.inputs}>
             <div className={styles.amountWrap}>
-              <span className={styles.currency}>€</span>
+              <span className={styles.currency}>{symbol}</span>
               <input
                 className={`${styles.input} ${styles.amount}`}
                 type="number"
@@ -91,7 +96,9 @@ function ExpenseForm({ onClose }: Props) {
             >📦 Другое</button>
           </div>
 
-          <button className={styles.submitBtn} onClick={handleSubmit}>Добавить расход</button>
+          <button className={styles.submitBtn} onClick={handleSubmit}>
+            {isEditing ? 'Сохранить' : 'Добавить расход'}
+          </button>
         </div>
       </div>
     </div>
