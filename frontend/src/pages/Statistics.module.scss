@@ -18,7 +18,6 @@
   color: $text-primary;
 }
 
-// ─── Карточки-итоги сверху ────────────────────────────────────────────────────
 .summaryCards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -56,7 +55,6 @@
   @include ellipsis;
 }
 
-// ─── Секция с графиком ────────────────────────────────────────────────────────
 .section {
   @include surface;
   padding: 20px;
@@ -70,7 +68,6 @@
   margin-bottom: 20px;
 }
 
-// ─── Кастомный тултип recharts ────────────────────────────────────────────────
 .tooltip {
   background: $bg-surface;
   border: 1px solid $border;
@@ -88,7 +85,6 @@
   letter-spacing: 0.08em;
 }
 
-// ─── Блок «По категориям» ─────────────────────────────────────────────────────
 .categoryGrid {
   display: grid;
   grid-template-columns: 200px 1fr;
@@ -146,13 +142,12 @@
   transition: width 0.4s ease;
 }
 
-// ─── Вертикальный столбчатый график ──────────────────────────────────────────
 .barChart {
   display: flex;
   align-items: flex-end;
   gap: 8px;
   height: 160px;
-  padding-bottom: 28px; // место для подписей
+  padding-bottom: 28px;
   position: relative;
 }
 
@@ -196,7 +191,6 @@
   text-transform: capitalize;
 }
 
-// ─── SVG-пончик ───────────────────────────────────────────────────────────────
 .donut {
   width: 100%;
   max-width: 180px;
@@ -214,7 +208,6 @@
   font-size: 7px;
 }
 
-// ─── Пустое состояние ─────────────────────────────────────────────────────────
 .empty {
   text-align: center;
   padding: 48px 16px;

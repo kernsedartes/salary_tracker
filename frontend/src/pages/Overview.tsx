@@ -9,8 +9,6 @@ function Overview() {
   const { items, status } = useSelector((state: RootState) => state.expenses)
   const dispatch = useDispatch<AppDispatch>()
 
-  // useEffect с пустым массивом зависимостей [] — запускается один раз при монтировании.
-  // Здесь загружаем расходы из бэкенда при открытии страницы.
   useEffect(() => {
     dispatch(fetchExpenses())
   }, [dispatch])

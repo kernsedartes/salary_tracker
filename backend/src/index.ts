@@ -7,14 +7,11 @@ import expensesRouter from './routes/expenses'
 const app = express()
 const PORT = process.env.PORT ?? 3001
 
-// Middleware — функции, которые обрабатывают каждый запрос перед роутами
-app.use(cors({ origin: 'http://localhost:5173' }))  // разрешаем запросы с фронтенда
-app.use(express.json())                              // парсим тело запроса как JSON
+app.use(cors({ origin: 'http://localhost:5173' }))
+app.use(express.json())
 
-// Подключаем роуты — все пути /api/expenses/* обрабатывает expensesRouter
 app.use('/api/expenses', expensesRouter)
 
-// При старте создаём таблицу если её ещё нет
 async function init() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS expenses (

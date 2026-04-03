@@ -24,7 +24,6 @@ function Settings() {
     <div className={styles.page}>
       <p className={styles.title}>Настройки</p>
 
-      {/* ── Валюта ── */}
       <div className={styles.section}>
         <p className={styles.sectionTitle}>Валюта</p>
         <p className={styles.sectionDesc}>Символ отображается рядом с суммами по всему приложению</p>
@@ -42,7 +41,6 @@ function Settings() {
         </div>
       </div>
 
-      {/* ── Тема ── */}
       <div className={styles.section}>
         <p className={styles.sectionTitle}>Тема</p>
         <p className={styles.sectionDesc}>Выберите светлую или тёмную тему интерфейса</p>

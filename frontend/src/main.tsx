@@ -7,7 +7,6 @@ import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    {/* Provider делает store доступным для всех компонентов внутри */}
     <Provider store={store}>
       <App />
     </Provider>

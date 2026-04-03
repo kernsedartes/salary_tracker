@@ -18,8 +18,6 @@ function App() {
   const theme = useSelector((state: RootState) => state.settings.theme)
   const dispatch = useDispatch()
 
-  // Применяем тему к корневому <html> элементу.
-  // useEffect запускается каждый раз, когда меняется theme.
   useEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])

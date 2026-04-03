@@ -6,9 +6,6 @@ import { fetchExpenses } from '../store/expensesSlice'
 import { CURRENCY_SYMBOLS } from '../store/settingsSlice'
 import { CATEGORIES } from '../constants'
 
-// ─── Вспомогательные функции ──────────────────────────────────────────────────
-
-// Возвращает массив последних N месяцев в виде объектов { key: "2026-04", label: "апр" }
 function getLastMonths(n: number) {
   const now = new Date()
   return Array.from({ length: n }, (_, i) => {
@@ -20,8 +17,6 @@ function getLastMonths(n: number) {
   })
 }
 
-// Рисует дугу пончика (donut) через SVG path
-// cx/cy — центр, r — радиус, startAngle/endAngle — углы в градусах
 function describeArc(cx: number, cy: number, r: number, startAngle: number, endAngle: number) {
   const toRad = (deg: number) => (deg - 90) * (Math.PI / 180)
   const x1 = cx + r * Math.cos(toRad(startAngle))
@@ -31,8 +26,6 @@ function describeArc(cx: number, cy: number, r: number, startAngle: number, endA
   const large = endAngle - startAngle > 180 ? 1 : 0
   return `M ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2}`
 }
-
-// ─── Компонент ────────────────────────────────────────────────────────────────
 
 function Statistics() {
   const { items: expenses, status } = useSelector((state: RootState) => state.expenses)
@@ -46,7 +39,6 @@ function Statistics() {
     }
   }, [dispatch, expenses.length, status])
 
-  // ── Итоги ──────────────────────────────────────────────────────────────────
   const summary = useMemo(() => {
     const now = new Date()
     const thisMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
@@ -68,7 +60,6 @@ function Statistics() {
     return { thisMonth, avgMonthly, biggest }
   }, [expenses])
 
-  // ── Данные для столбчатого графика (последние 6 месяцев) ───────────────────
   const monthlyData = useMemo(() => {
     const months = getLastMonths(6)
     return months.map(m => ({
@@ -79,7 +70,6 @@ function Statistics() {
 
   const maxMonthly = Math.max(...monthlyData.map(m => m.total), 1)
 
-  // ── Данные для пончика (по категориям) ────────────────────────────────────
   const categoryData = useMemo(() => {
     const total = expenses.reduce((s, e) => s + e.amount, 0)
     return CATEGORIES
@@ -94,7 +84,6 @@ function Statistics() {
 
   const totalAmount = categoryData.reduce((s, c) => s + c.amount, 0)
 
-  // Строим дуги пончика: накапливаем угол для каждой категории
   let currentAngle = 0
   const donutArcs = categoryData.map(cat => {
     const sweep = (cat.pct / 100) * 360
@@ -111,7 +100,6 @@ function Statistics() {
     <div className={styles.page}>
       <p className={styles.title}>Статистика</p>
 
-      {/* ── Итоги ── */}
       <div className={styles.summaryCards}>
         <div className={styles.summaryCard}>
           <p className={styles.summaryLabel}>Этот месяц</p>
@@ -134,7 +122,6 @@ function Statistics() {
         </div>
       </div>
 
-      {/* ── Столбчатый график: расходы по месяцам ── */}
       <div className={styles.section}>
         <p className={styles.sectionTitle}>Расходы по месяцам</p>
         <div className={styles.barChart}>
@@ -155,13 +142,11 @@ function Statistics() {
         </div>
       </div>
 
-      {/* ── Пончик: по категориям ── */}
       {categoryData.length > 0 && (
         <div className={styles.section}>
           <p className={styles.sectionTitle}>По категориям</p>
           <div className={styles.categoryGrid}>
 
-            {/* SVG-пончик */}
             <svg viewBox="0 0 120 120" className={styles.donut}>
               {donutArcs.map(arc => (
                 <path
@@ -173,12 +158,10 @@ function Statistics() {
                   strokeLinecap="round"
                 />
               ))}
-              {/* Текст в центре пончика */}
               <text x="60" y="56" className={styles.donutTotal} textAnchor="middle">{symbol}{totalAmount.toFixed(0)}</text>
               <text x="60" y="70" className={styles.donutSub} textAnchor="middle">итого</text>
             </svg>
 
-            {/* Легенда */}
             <div className={styles.categoryList}>
               {categoryData.map(cat => (
                 <div key={cat.id} className={styles.categoryRow}>

@@ -30,7 +30,6 @@ const settingsSlice = createSlice({
 export const { setCurrency, setTheme } = settingsSlice.actions
 export default settingsSlice.reducer
 
-// Вспомогательная таблица: код валюты → символ
 export const CURRENCY_SYMBOLS: Record<Currency, string> = {
   EUR: '€',
   USD: '$',

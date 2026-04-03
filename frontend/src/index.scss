@@ -1,4 +1,3 @@
-/* Сброс стилей */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -10,7 +9,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ─── CSS-переменные для тёмной темы (по умолчанию) ──────────────────────── */
 :root {
   --bg-base:    #0f0f13;
   --bg-sidebar: #0d0d15;
@@ -27,7 +25,6 @@ body {
   --text-soft:      #c8c5d0;
 }
 
-/* ─── Светлая тема — просто переопределяем те же переменные ──────────────── */
 :root[data-theme='light'] {
   --bg-base:    #f5f3ef;
   --bg-sidebar: #ede9e3;

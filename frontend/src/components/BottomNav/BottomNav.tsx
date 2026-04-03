@@ -1,7 +1,6 @@
 import styles from './BottomNav.module.scss'
 import { NavLink } from 'react-router-dom'
 
-// Простые inline SVG иконки — не нужна отдельная библиотека
 const icons = {
   home: (
     <svg viewBox="0 0 24 24" fill="currentColor">
