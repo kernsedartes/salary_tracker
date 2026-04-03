@@ -15,17 +15,14 @@
 
 ```
 salary_tracker/
-├── package.json        # Корневые скрипты (установка, запуск)
-├── frontend/           # React SPA
+├── frontend/       # React SPA
 │   └── src/
 │       ├── api/            # fetch-обёртка для бэкенда
-│       ├── Cards/          # Компонент Card
-│       ├── components/     # UI-компоненты (Stats, ExpenseList, Sidebar, BottomNav, ExpenseForm)
-│       ├── hooks/          # Кастомные хуки
+│       ├── components/     # UI-компоненты (Stats, ExpenseList, Sidebar и др.)
 │       ├── pages/          # Страницы (Overview, Expenses, Statistics, Settings)
 │       ├── store/          # Redux-слайсы (expenses, settings, ui)
 │       └── types/          # TypeScript-типы
-└── backend/            # Express API
+└── backend/        # Express API
     └── src/
         ├── index.ts        # Запуск сервера, создание таблицы
         ├── db.ts           # Подключение к PostgreSQL
@@ -52,32 +49,23 @@ PORT=3001
 DATABASE_URL=postgresql://postgres:ТВОЙ_ПАРОЛЬ@localhost:5432/salary_tracker
 ```
 
-### 3. Установка зависимостей
-
-Из корня проекта:
+### 3. Бэкенд
 
 ```bash
-npm run install:all
+cd backend
+npm install
+npm run dev
 ```
 
-Или по отдельности:
+### 4. Фронтенд
 
 ```bash
-cd frontend && npm install
-cd backend && npm install
+cd frontend
+npm install
+npm run dev
 ```
 
-### 4. Запуск серверов
-
-Открой **два терминала** и запусти в каждом:
-
-```bash
-# Терминал 1
-npm run dev:backend    # http://localhost:3001
-
-# Терминал 2
-npm run dev:frontend   # http://localhost:5173
-```
+> Оба сервера должны работать одновременно.
 
 ## API
 
