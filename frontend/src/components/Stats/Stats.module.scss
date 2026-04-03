@@ -1,0 +1,125 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+
+  @include mobile {
+    padding: 16px;
+  }
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.month {
+  font-size: 11px;
+  color: $text-muted;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.total {
+  font-size: 42px;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.most {
+  font-size: 13px;
+  color: $text-secondary;
+  margin-top: 8px;
+}
+
+.topic {
+  color: orange;
+}
+
+.addBtn {
+  background: $text-primary;
+  color: $bg-base;
+  border: none;
+  border-radius: $radius-pill;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 10px 22px;
+
+  &:hover {
+    background: #d4d0cb;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+
+  @include mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: start;
+  gap: 16px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.breakdown {
+  @include surface;
+  padding: 18px;
+}
+
+.blockLabel {
+  font-size: clamp(12px, 2.5vw, 22px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.bar {
+  flex: 1;
+  height: 4px;
+  min-width: 30px;
+  background: $bg-base;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.catName {
+  @include ellipsis;
+  flex-shrink: 1;
+  font-size: 10px;
+  width: 80px;
+}
+
+.catAmt {
+  font-size: 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  width: 40px;
+}

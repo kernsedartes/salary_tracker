@@ -1,0 +1,51 @@
+@use '../../styles/variables' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: $bg-sidebar;
+  padding: 24px 14px;
+  border-right: 1px solid $border;
+
+  @media (max-width: #{$bp-tablet}) {
+    display: none;
+  }
+}
+
+.title {
+  padding: 10px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.navItem {
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  padding: 9px 10px;
+  border-radius: $radius-sm;
+  font-size: 13px;
+  color: $text-dim;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    background: $bg-surface;
+    color: #c0bdc8;
+  }
+}
+
+.navItemActive {
+  background: $bg-surface;
+  color: $text-primary;
+}
+
+.bottom {
+  margin-top: auto;
+}

@@ -1,0 +1,29 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.card {
+  @include surface;
+  padding: 16px;
+}
+
+.cardLabel {
+  font-size: 11px;
+  color: $text-muted;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+
+.cardValue {
+  font-size: clamp(14px, 2.5vw, 22px);
+  font-weight: 300;
+  color: $text-primary;
+  letter-spacing: -0.02em;
+}
+
+.cardSub {
+  font-size: 13px;
+  color: $text-secondary;
+  margin-top: 8px;
+}

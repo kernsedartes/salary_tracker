@@ -1,0 +1,33 @@
+// ─── Цвета через CSS-переменные ───────────────────────────────────────────────
+// Значения хранятся в index.scss и меняются при смене темы.
+// SCSS-переменные — просто удобные псевдонимы для var(--*)
+
+$bg-base:    var(--bg-base);
+$bg-sidebar: var(--bg-sidebar);
+$bg-surface: var(--bg-surface);
+$bg-divider: var(--bg-divider);
+
+$border:       var(--border);
+$border-hover: var(--border-hover);
+
+$text-primary:   var(--text-primary);
+$text-secondary: var(--text-secondary);
+$text-muted:     var(--text-muted);
+$text-dim:       var(--text-dim);
+$text-soft:      var(--text-soft);
+
+// ─── Акценты (не меняются с темой) ───────────────────────────────────────────
+$accent-orange: #e8734a;
+$accent-yellow: #e8c34a;
+$accent-red:    #e84a4a;
+
+// ─── Скругления ───────────────────────────────────────────────────────────────
+$radius-sm:   8px;
+$radius-md:   12px;
+$radius-lg:   14px;
+$radius-xl:   20px;
+$radius-pill: 100px;
+
+// ─── Брейкпоинты ──────────────────────────────────────────────────────────────
+$bp-tablet: 1024px;
+$bp-mobile: 768px;

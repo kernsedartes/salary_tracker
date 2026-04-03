@@ -1,0 +1,130 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  @include surface($radius-xl);
+  padding: 28px;
+  width: 420px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.form {
+  gap: 12px;
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input {
+  width: 100%;
+  background: $bg-base;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 12px 14px;
+  color: $text-primary;
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+
+  &:focus {
+    border-color: $text-muted;
+  }
+
+  &[type='date'] {
+    color-scheme: dark;
+    color: $text-primary;
+  }
+
+  &.amount {
+    padding-left: 30px;
+  }
+}
+
+.amountWrap {
+  position: relative;
+}
+
+.currency {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-52%);
+  color: $text-dim;
+  font-size: 16px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  padding: 7px 13px;
+  border-radius: $radius-pill;
+  border: 1px solid $border;
+  background: transparent;
+  color: $text-soft;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    border-color: $border-hover;
+    color: #b0adb8;
+  }
+}
+
+.chipActive {
+  border-color: $accent-orange;
+  background: $accent-orange;
+  color: #1a0a00;
+}
+
+.submitBtn {
+  width: 100%;
+  background: $text-primary;
+  color: $bg-base;
+  border: none;
+  border-radius: $radius-lg;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+
+  &:hover {
+    background: #d4d0cb;
+  }
+}
+
+.closeBtn {
+  background: $border;
+  border: none;
+  color: $text-soft;
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  font-size: 14px;
+}

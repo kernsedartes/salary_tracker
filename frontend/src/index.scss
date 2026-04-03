@@ -1,0 +1,45 @@
+/* Сброс стилей */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── CSS-переменные для тёмной темы (по умолчанию) ──────────────────────── */
+:root {
+  --bg-base:    #0f0f13;
+  --bg-sidebar: #0d0d15;
+  --bg-surface: #18181f;
+  --bg-divider: #1e1e28;
+
+  --border:       #2a2a35;
+  --border-hover: #3a3a48;
+
+  --text-primary:   #f0ede8;
+  --text-secondary: #5a5868;
+  --text-muted:     #4a4a5e;
+  --text-dim:       #6a6878;
+  --text-soft:      #c8c5d0;
+}
+
+/* ─── Светлая тема — просто переопределяем те же переменные ──────────────── */
+:root[data-theme='light'] {
+  --bg-base:    #f5f3ef;
+  --bg-sidebar: #ede9e3;
+  --bg-surface: #ffffff;
+  --bg-divider: #e8e5e0;
+
+  --border:       #dddbd5;
+  --border-hover: #c5c2bc;
+
+  --text-primary:   #1a1a20;
+  --text-secondary: #6a6878;
+  --text-muted:     #8a8898;
+  --text-dim:       #9a98a8;
+  --text-soft:      #4a4858;
+}

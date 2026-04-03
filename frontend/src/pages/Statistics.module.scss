@@ -1,0 +1,223 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.page {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include mobile {
+    padding: 16px;
+  }
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 300;
+  color: $text-primary;
+}
+
+// ─── Карточки-итоги сверху ────────────────────────────────────────────────────
+.summaryCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.summaryCard {
+  @include surface;
+  padding: 18px;
+}
+
+.summaryLabel {
+  font-size: 11px;
+  color: $text-muted;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.summaryValue {
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 300;
+  color: $text-primary;
+  letter-spacing: -0.02em;
+}
+
+.summarySub {
+  font-size: 12px;
+  color: $text-secondary;
+  margin-top: 6px;
+  @include ellipsis;
+}
+
+// ─── Секция с графиком ────────────────────────────────────────────────────────
+.section {
+  @include surface;
+  padding: 20px;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  color: $text-muted;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+// ─── Кастомный тултип recharts ────────────────────────────────────────────────
+.tooltip {
+  background: $bg-surface;
+  border: 1px solid $border;
+  border-radius: $radius-md;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: $text-primary;
+}
+
+.tooltipLabel {
+  color: $text-muted;
+  font-size: 11px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+// ─── Блок «По категориям» ─────────────────────────────────────────────────────
+.categoryGrid {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: center;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.categoryRow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.categoryMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.categoryName {
+  font-size: 13px;
+  color: $text-primary;
+}
+
+.categoryAmt {
+  font-size: 13px;
+  color: $text-secondary;
+}
+
+.categoryPct {
+  font-size: 11px;
+  color: $text-muted;
+}
+
+.bar {
+  height: 4px;
+  background: $bg-base;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+// ─── Вертикальный столбчатый график ──────────────────────────────────────────
+.barChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 160px;
+  padding-bottom: 28px; // место для подписей
+  position: relative;
+}
+
+.barCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+
+.barValue {
+  font-size: 10px;
+  color: $text-muted;
+  white-space: nowrap;
+  min-height: 14px;
+}
+
+.barTrack {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  background: $bg-base;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barFillV {
+  width: 100%;
+  background: $accent-orange;
+  border-radius: 4px;
+  transition: height 0.4s ease;
+  min-height: 2px;
+}
+
+.barLabel {
+  font-size: 11px;
+  color: $text-muted;
+  text-transform: capitalize;
+}
+
+// ─── SVG-пончик ───────────────────────────────────────────────────────────────
+.donut {
+  width: 100%;
+  max-width: 180px;
+  justify-self: center;
+}
+
+.donutTotal {
+  fill: var(--text-primary);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.donutSub {
+  fill: var(--text-muted);
+  font-size: 7px;
+}
+
+// ─── Пустое состояние ─────────────────────────────────────────────────────────
+.empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: $text-muted;
+  font-size: 14px;
+}

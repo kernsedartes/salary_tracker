@@ -1,0 +1,19 @@
+@use './styles/variables' as *;
+@use './styles/mixins' as *;
+
+.app {
+  min-height: 100vh;
+  background: $bg-base;
+  color: $text-primary;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  min-height: 100vh;
+
+  @include tablet {
+    grid-template-columns: 1fr;
+    padding-bottom: 62px; // высота BottomNav — контент не прячется за ней
+  }
+}
