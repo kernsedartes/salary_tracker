@@ -16,6 +16,7 @@ const formatMonthLabel = (key: string) => {
   const [year, month] = key.split('-')
   const date = new Date(Number(year), Number(month) - 1)
   const label = date.toLocaleString('ru-RU', { month: 'long', year: 'numeric' })
+
   return label.charAt(0).toUpperCase() + label.slice(1)
 }
 
@@ -25,7 +26,7 @@ function Expenses() {
   const dispatch  = useDispatch<AppDispatch>()
   const symbol    = CURRENCY_SYMBOLS[currency]
 
-  const [search, setSearch]             = useState('')
+  const [search, setSearch]           = useState('')
   const [activeFilter, setActiveFilter] = useState<Category | 'all'>('all')
 
   const filtered = useMemo(() => {
@@ -43,6 +44,7 @@ function Expenses() {
       if (!map.has(key)) map.set(key, [])
       map.get(key)!.push(e)
     }
+
     return Array.from(map.entries()).sort((a, b) => b[0].localeCompare(a[0]))
   }, [filtered])
 

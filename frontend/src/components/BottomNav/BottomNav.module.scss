@@ -1,7 +1,7 @@
 @use '../../styles/variables' as *;
 
 .nav {
-  display: none; // на десктопе скрыт — показывается только через медиа-запрос ниже
+  display: none;
 
   @media (max-width: #{$bp-tablet}) {
     display: flex;
